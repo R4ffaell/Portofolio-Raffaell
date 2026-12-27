@@ -1,6 +1,6 @@
 ---
 title: Driver Behavior Detection System
-description: A webcam prototype that flags yawning, closed eyes and looking away using MediaPipe face landmarks and fixed rules, then plays an alert sound and saves a screenshot.
+description: A driver-monitoring system that flags yawning, closed eyes and looking away. Field-tested on a Raspberry Pi 5 on a Universitas Diponegoro campus bus in Semarang, with an in-cab alert and SMS over GSM.
 date: "2024-06-06"
 url: https://github.com/R4ffaell/Driver-Monitoring-System
 published: true
@@ -11,19 +11,25 @@ repository: R4ffaell/Driver-Monitoring-System
 
 <img
   src="/images/Distracted.jpg"
-  alt="Camera frame of a driver looking away from the road, flagged by the system as distracted"
+  alt="Bus driver at the wheel, with the camera and board of the monitoring system mounted on the dashboard"
   width="100%"
 />
 
-This is a desktop prototype that watches a driver through a webcam and flags three things: yawning, closed eyes and looking away from the road. It finds the face with MediaPipe, measures a few distances between facial landmarks, and compares them with fixed thresholds. When a condition is met, it plays an alert sound and saves a screenshot of that moment. There is no trained model. Every decision is a rule I wrote by hand.
+This system watches a driver through a camera and flags three things: yawning, closed eyes and looking away from the road. I built it in two stages. First came two desktop prototypes that use MediaPipe face landmarks and hand-written rules; their code is public and described below. Then I moved it onto a Raspberry Pi 5 with a camera, added a trained classifier, an in-cab buzzer and LED, and SMS alerts over GSM, and field-tested it on a Universitas Diponegoro campus bus in Semarang.
 
-The code is in two public repositories. Each holds one script.
+## Field test on a campus bus
 
-## How it works
+The deployed version ran on a Raspberry Pi 5 with a camera mounted on the dashboard of an Undip campus bus, as a pilot. It combined the landmark rules with a trained classifier. When it detected drowsiness or distraction, it warned the driver in the cab with a buzzer and LED, and it could send an SMS to a contact through a GSM module.
+
+The code for this version is not public. The two repositories below hold the earlier desktop prototypes.
+
+## The desktop prototypes
+
+### How they work
 
 Both scripts read frames from the default webcam with OpenCV, find the face with MediaPipe Face Detection, and then get the face landmarks from MediaPipe Face Mesh. Alerts are played with pygame, one sound per behaviour, each on its own channel. Screenshots go into a folder per behaviour. The live window shows the face box, the current readings and the frame rate. Press `q` to quit.
 
-### First version: `ngantuk.py`
+#### First version: `ngantuk.py`
 
 In [Driver-Monitoring-System](https://github.com/R4ffaell/Driver-Monitoring-System). Every check is a plain distance between two landmarks, in normalised image coordinates.
 
@@ -33,7 +39,7 @@ In [Driver-Monitoring-System](https://github.com/R4ffaell/Driver-Monitoring-Syst
 
 A yawn plays its sound straight away. Closed eyes and looking away only play their sound after the condition has lasted more than 5 seconds, so a blink or a quick mirror check does not set them off. This version saves a screenshot on every frame where a condition is met.
 
-### Second version: `media_only.py`
+#### Second version: `media_only.py`
 
 In [Driver-Monitoring-System-](https://github.com/R4ffaell/Driver-Monitoring-System-). I rewrote the checks to use ratios, so they depend less on how far the driver sits from the camera.
 
@@ -47,9 +53,9 @@ Each condition has to hold for 1 second before the script saves a screenshot and
 
 - The thresholds are fixed values set by hand in the code. They are not tuned per driver, camera or lighting.
 - I have not measured how often it is right or wrong. There is no labelled test set and no accuracy figure.
-- It runs on a laptop with a webcam. I have not run it in a car or on embedded hardware.
+- The bus test was a pilot. I have no published figures from it, and the deployed code is not public.
 - Head pose in `media_only.py` uses a generic face model and an uncalibrated camera, so the yaw angle is an estimate.
-- The alert is a sound and a saved image. Nothing is sent to anyone else.
+- In the public prototypes the alert is a sound and a saved image. The buzzer, LED and SMS alerts exist only in the deployed version.
 
 ## What I would do next
 
@@ -58,4 +64,4 @@ These are ideas, not finished work.
 - Record short clips of yawning, closed eyes and looking away, label them, and measure how often each rule fires correctly at different thresholds.
 - Compare the rules with a small trained classifier on the same clips.
 - Make the thresholds adjustable, or calibrate them for each driver in the first few seconds.
-- Try it on a small board such as a Raspberry Pi and see what frame rate it reaches.
+- Publish the deployed version, with a short write-up of the bus pilot.
