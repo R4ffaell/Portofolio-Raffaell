@@ -1,67 +1,62 @@
 ---
 title: Healthylicious
-description: Healthylicious is a mobile application designed to promote healthier eating habits by providing personalized meal recommendations based on users' dietary preferences and available ingredients. The app leverages advanced machine learning algorithms to analyze user input and suggest nutritious recipes that can be easily prepared at home, making it easier for individuals to make informed dietary choices and embrace a balanced diet.
+description: A mobile app that suggests recipes from your dietary preferences and the ingredients you already have.
 date: "2024-06-06"
 url: https://github.com/appHealthylicious
 published: true
 featured: true
-image: https://github.com/R4ffaell/Healthylicious-Machine-Learning/raw/main/images/Screenshot%202024-06-21%20185213.png
+image: /images/healthylicious.png
 repository: R4ffaell/Healthylicious-Machine-Learning
 ---
 
-[![Healthylicious App Interface](https://github.com/R4ffaell/Healthylicious-Machine-Learning/raw/main/images/Screenshot%202024-06-21%20185213.png)](https://github.com/appHealthylicious)
+[![Healthylicious recipe app screens, linking to the team's GitHub organization](/images/healthylicious.png)](https://github.com/appHealthylicious)
 
-# Healthylicious
+Healthylicious is a mobile app our team built as our Bangkit 2024 capstone project. It answers a simple question at mealtime: what can I cook with what I have, that still fits how I eat? You tell it what you don't eat and the ingredients in your kitchen, and it suggests recipes that match both.
 
-Healthylicious is an open source AI-powered meal planning solution. It helps you discover personalized recipes based on your dietary preferences, health goals, and ingredients you already have. Built with nutrition science and machine learning at its core.
+We were seven people: three on machine learning, two on cloud and two on mobile. I was one of the three machine learning members.
 
-## Key Features
+## The problem
 
-- **Personalized Recommendations**: Get recipe suggestions tailored to your unique dietary needs and preferences
-- **Ingredient-Based Search**: Find recipes using items you already have in your kitchen
-- **Nutritional Analysis**: Track and optimize your nutritional intake with detailed breakdowns
-- **Dietary Restriction Support**: Filter for allergies, intolerances, and specialized diets (vegan, keto, etc.)
-- **Machine Learning**: Our algorithms continuously improve recommendations based on your feedback
+We wanted recipe search to start from the person instead of the dish: what they can't or won't eat, and the ingredients they already have.
 
-## How It Works
+## How it works
 
-1. Create a profile with your dietary preferences and restrictions
-2. Input available ingredients or connect to your digital shopping list
-3. Receive custom recipe recommendations that match your needs
-4. Prepare delicious, healthy meals with step-by-step instructions
-5. Rate recipes to improve future recommendations
+From the user's side, there are four steps:
 
-## The Technology
+1. Set up a profile and mark the ingredients you dislike or are allergic to.
+2. Enter the ingredients you have.
+3. Get recipe suggestions that leave out anything you marked.
+4. Rate the recipes you try, so the app can base recommendations on your ratings.
 
-Healthylicious is built using a robust tech stack:
+Each recipe comes with step-by-step instructions, and the app works out its nutritional content so you can keep an eye on calories.
+
+On the machine learning side we built two recommenders:
+
+- **Get Recipes** starts from your ingredients. It turns them into a TF-IDF vector, uses cosine similarity to find the closest recipes, and drops any that contain something you're allergic to or dislike.
+- **Recommended for You** starts from ratings. It uses K-Nearest Neighbors for collaborative filtering on users' recipe ratings, and still skips anything you dislike or are allergic to.
+
+The recipe dataset is one we scraped and cleaned ourselves, and the notebooks for scraping, cleaning and modelling are in the [machine learning repository](https://github.com/appHealthylicious/machinelearning).
+
+The stack:
 
 ```
-Backend: Python, TensorFlow, Flask
-Database: MongoDB
-Frontend: React Native
-ML Models: Collaborative filtering, content-based recommendation
+Mobile: Kotlin, Material Design 3
+Backend: Hapi.js on Google Cloud Run
+Data: Firebase, Google Cloud Storage
+ML: Python, scikit-learn, TensorFlow
 ```
 
-Our recommendation engine processes thousands of recipes and nutritional data points to find the perfect matches for your needs, all while prioritizing performance and user privacy.
+## Results
 
-## Getting Started
+In the notebooks, the KNN model predicts a user’s rating for a recipe with an MAE of 0.795 and an RMSE of 1.020. The hybrid model built with the Surprise library lands in the same place (MAE 0.799, RMSE 1.019). Both numbers measure how far predicted ratings are from real ones. We didn’t measure ranking quality, meaning whether the top suggestions were the right ones; that is what I would add next.
 
-Whether you're a developer looking to contribute or a user eager to improve your diet, Healthylicious makes healthy eating accessible to everyone:
+## Running the ML notebooks
 
 ```bash
-# Clone the repository
-git clone https://github.com/appHealthylicious/mobile.git
-
-# Install dependencies
-cd mobile
-npm install
-
-# Start the development server
-npm start
+git clone https://github.com/appHealthylicious/machinelearning.git
+cd machinelearning
+pip install -r requirements.txt
+jupyter notebook
 ```
 
-## Open Source
-
-Healthylicious is proudly open source. We believe nutrition and healthy eating should be accessible to everyone. Join our community of developers, nutritionists, and food enthusiasts working together to make healthy eating easier for all.
-
-[Explore our GitHub →](https://github.com/appHealthylicious)
+The code is open source. You can find all the repositories on [GitHub](https://github.com/appHealthylicious).

@@ -26,7 +26,6 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # local env files
-.env*.local
 .env
 
 # vercel
@@ -36,6 +35,15 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.contentlayer
+/.content-collections/
 # alternate Next build output (NEXT_DIST_DIR)
 /.next-*/
+
+# all env files except the empty template
+.env.*
+!.env.example
+
+# Claude Code: local setup, skills, agents and notes stay off GitHub
+.claude/
+CLAUDE.md
+CLAUDE.local.md

@@ -7,30 +7,27 @@
  * (e.g. bg-fg/5). `.dark` is toggled on <html> by the theme script.
  * ------------------------------------------------------------------ */
 :root {
-  --canvas: 255 255 255;
-  --alt: 245 245 247;
-  --card: 245 245 247;
-  --card-alt: 255 255 255;
-  --fg: 29 29 31;
-  --muted: 110 110 115;
-  --line: 0 0 0;
-  --accent: 0 102 204;
-  --brand: 0 113 227;
-  --ok: 4 120 87;
+  /* Editorial brand: warm paper, ink text, one deep forest accent. */
+  --canvas: 246 243 238; /* #F6F3EE paper */
+  --alt: 238 233 225; /* #EEE9E1 */
+  --fg: 26 26 26; /* #1A1A1A ink */
+  --muted: 95 90 83; /* #5F5A53 */
+  --line: 26 23 20;
+  --accent: 30 77 59; /* #1E4D3B forest */
+  --brand: 30 77 59;
+  --brand-hover: 22 60 46;
   color-scheme: light;
 }
 
 .dark {
-  --canvas: 0 0 0;
-  --alt: 14 14 15;
-  --card: 29 29 31;
-  --card-alt: 29 29 31;
-  --fg: 245 245 247;
-  --muted: 152 152 157;
-  --line: 255 255 255;
-  --accent: 41 151 255;
-  --brand: 0 113 227;
-  --ok: 52 211 153;
+  --canvas: 18 17 16; /* #121110 */
+  --alt: 25 24 22;
+  --fg: 237 232 224; /* #EDE8E0 */
+  --muted: 163 157 147;
+  --line: 237 232 224;
+  --accent: 143 194 166; /* #8FC2A6 */
+  --brand: 47 107 82; /* #2F6B52 */
+  --brand-hover: 58 126 97;
   color-scheme: dark;
 }
 
@@ -49,20 +46,60 @@ html {
   }
 }
 
+body {
+  caret-color: rgb(var(--accent));
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+}
+
 ::selection {
-  background-color: rgb(var(--brand) / 0.3);
+  background-color: rgb(var(--accent) / 0.2);
 }
 
 :focus-visible {
   outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* --------------------------- Frosted nav --------------------------- */
+/* Editorial voice: headings are set in the serif by default.
+ * Lives in the base layer so a `font-sans` utility still wins. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif), ui-serif, Georgia, Cambria, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  hr {
+    border-color: rgb(var(--line) / 0.12);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--canvas));
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--line) / 0.18);
+    border: 3px solid rgb(var(--canvas));
+    border-radius: 6px;
+  }
+}
+
+/* --------------------------- Paper nav ----------------------------- */
+/* Paper bar with a light blur so content scrolling under it stays quiet. */
 .glass {
-  background-color: rgb(var(--canvas) / 0.72);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+  background-color: rgb(var(--canvas) / 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgb(var(--line) / 0.1);
 }
 
 /* No backdrop-filter support: fall back to a near-opaque bar so text stays readable. */
@@ -73,54 +110,10 @@ html {
 }
 
 /* ------------------------------ Hero ------------------------------- */
-.hero-glow {
-  background-image: radial-gradient(
-    60% 50% at 50% 28%,
-    rgb(var(--brand) / 0.2),
-    transparent 70%
-  );
-}
-
 /* viewport height minus the 3rem nav; svh avoids the mobile address-bar jump */
 .hero-h {
   min-height: calc(100vh - 3rem);
   min-height: calc(100svh - 3rem);
-}
-
-/* ----------------------------- Marquee ------------------------------ *
- * The track holds the list twice and slides by exactly half, so the loop
- * is seamless. Padding-right equals the gap to keep the two halves equal.
- * Deliberately NOT switched off for prefers-reduced-motion: it is slow,
- * non-essential, and Windows "Show animations: off" would freeze it.
- * It pauses on hover and keyboard focus.
- * ------------------------------------------------------------------- */
-.marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  gap: 0.75rem;
-  width: max-content;
-  padding-right: 0.75rem;
-  animation: marquee 60s linear infinite;
-  will-change: transform;
-}
-
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* ------------------------- Scroll reveal --------------------------- *
@@ -135,7 +128,7 @@ html {
 
 .js .reveal:not([data-shown="true"]) {
   opacity: 0;
-  transform: translateY(32px);
+  transform: translateY(16px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -172,20 +165,148 @@ html {
  * class is correct in both themes.
  * ------------------------------------------------------------------- */
 .prose {
-  --tw-prose-body: rgb(var(--fg) / 0.85);
+  --tw-prose-body: rgb(var(--fg) / 0.86);
   --tw-prose-headings: rgb(var(--fg));
   --tw-prose-lead: rgb(var(--muted));
   --tw-prose-links: rgb(var(--accent));
   --tw-prose-bold: rgb(var(--fg));
   --tw-prose-counters: rgb(var(--muted));
   --tw-prose-bullets: rgb(var(--muted));
-  --tw-prose-hr: rgb(var(--line) / 0.15);
+  --tw-prose-hr: rgb(var(--line) / 0.12);
   --tw-prose-quotes: rgb(var(--fg));
-  --tw-prose-quote-borders: rgb(var(--line) / 0.2);
+  --tw-prose-quote-borders: rgb(var(--accent) / 0.5);
   --tw-prose-captions: rgb(var(--muted));
   --tw-prose-code: rgb(var(--fg));
-  --tw-prose-pre-code: #e1e4e8;
-  --tw-prose-pre-bg: #0d1117;
+  --tw-prose-pre-code: #e6e1d9;
+  --tw-prose-pre-bg: #1c1b19;
   --tw-prose-th-borders: rgb(var(--line) / 0.2);
   --tw-prose-td-borders: rgb(var(--line) / 0.1);
+  /* measure (65ch) and leading come from the typography plugin, so
+     max-w-* / prose-lg utilities on the element still apply. */
+}
+
+.prose :where(h1, h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.prose :where(h2):not(:where(.not-prose, .not-prose *)) {
+  margin-top: 2.5em;
+}
+
+.prose :where(a):not(:where(.not-prose, .not-prose *)) {
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(var(--accent) / 0.4);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.prose :where(a):not(:where(.not-prose, .not-prose *)):hover {
+  text-decoration-color: rgb(var(--accent));
+}
+
+.prose :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.prose :where(:not(pre) > code):not(:where(.not-prose, .not-prose *)) {
+  font-weight: 500;
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background-color: rgb(var(--fg) / 0.06);
+}
+
+.prose :where(pre):not(:where(.not-prose, .not-prose *)) {
+  border-radius: 4px;
+}
+
+.prose :where(img):not(:where(.not-prose, .not-prose *)) {
+  border-radius: 2px;
+}
+
+/* ---------------------------- Interactions -------------------------- */
+/* Buttons: compact, squared-off, 44px tall touch target. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Also used on its own (with Tailwind sizing) by other pages. */
+.btn-primary {
+  background-color: rgb(var(--brand));
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+.btn-secondary {
+  color: rgb(var(--fg));
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px rgb(var(--line) / 0.25);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    background-color: rgb(var(--brand-hover));
+  }
+  .btn-secondary:hover {
+    background-color: rgb(var(--fg) / 0.04);
+    box-shadow: inset 0 0 0 1px rgb(var(--line) / 0.6);
+  }
+}
+
+/* Nav links get a 44px-tall hit area; the current page is underlined. */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.625rem;
+  height: 1px;
+  background-color: rgb(var(--accent));
+}
+
+@media (hover: hover) {
+  .nav-link:not([aria-current="page"]):hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgb(var(--accent));
+    text-underline-offset: 0.45em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .scroll-word {
+    transition: none;
+  }
 }

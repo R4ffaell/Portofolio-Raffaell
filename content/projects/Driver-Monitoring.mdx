@@ -1,6 +1,6 @@
 ---
 title: Driver Behavior Detection System
-description: A real-time AI-powered system that detects and classifies unsafe driver behaviors such as drowsiness, distraction, and yawning using computer vision and deep learning. Deployed on Raspberry Pi 5 with real-time alerting and emergency communication via GSM.
+description: A webcam prototype that flags yawning, closed eyes and looking away using MediaPipe face landmarks and fixed rules, then plays an alert sound and saves a screenshot.
 date: "2024-06-06"
 url: https://github.com/R4ffaell/Driver-Monitoring-System
 published: true
@@ -10,45 +10,52 @@ repository: R4ffaell/Driver-Monitoring-System
 ---
 
 <img
-  src="https://raw.githubusercontent.com/R4ffaell/Driver-Monitoring-System-/main/Distracted.jpg"
-  alt="Driver Behavior Detection System"
+  src="/images/Distracted.jpg"
+  alt="Camera frame of a driver looking away from the road, flagged by the system as distracted"
   width="100%"
 />
 
-## 🚗 Driver Behavior Detection System
+This is a desktop prototype that watches a driver through a webcam and flags three things: yawning, closed eyes and looking away from the road. It finds the face with MediaPipe, measures a few distances between facial landmarks, and compares them with fixed thresholds. When a condition is met, it plays an alert sound and saves a screenshot of that moment. There is no trained model. Every decision is a rule I wrote by hand.
 
-The **Driver Behavior Detection System** is a real-time computer vision solution designed to monitor driver attentiveness and ensure road safety. It leverages state-of-the-art deep learning techniques for behavior recognition and integrates seamlessly with hardware components for real-world deployment.
+The code is in two public repositories. Each holds one script.
 
-### 💡 Key Features
+## How it works
 
-- **Real-Time Behavior Classification**  
-  Detects yawning, distraction, drowsiness, and more using facial landmarks and temporal motion tracking.
+Both scripts read frames from the default webcam with OpenCV, find the face with MediaPipe Face Detection, and then get the face landmarks from MediaPipe Face Mesh. Alerts are played with pygame, one sound per behaviour, each on its own channel. Screenshots go into a folder per behaviour. The live window shows the face box, the current readings and the frame rate. Press `q` to quit.
 
-- **Multi-Platform Deployment**
+### First version: `ngantuk.py`
 
-  - 💻 **Web App**: Accessible via browser for demonstration or cloud deployment.
-  - 🍓 **Edge Device (Raspberry Pi 5)**: Optimized for low-latency, real-time inference using Pi Camera.
+In [Driver-Monitoring-System](https://github.com/R4ffaell/Driver-Monitoring-System). Every check is a plain distance between two landmarks, in normalised image coordinates.
 
-- **Hardware Integration**
+- **Eyes closed.** The gap between the upper and lower eyelid (landmarks 386/374 and 159/145), averaged over both eyes. A gap under 0.01 counts as closed.
+- **Yawning.** The gap between the upper and lower lip (landmarks 13 and 14). A gap over 0.045 counts as a yawn.
+- **Looking away.** It compares the nose tip (1) with the two sides of the face (234 and 454). If the nose is more than 1.2 times the face width away from one side, the head counts as turned.
 
-  - 📷 Pi Camera: Captures live video feed.
-  - 🚨 LED + Buzzer: Instant visual and auditory alerts when unsafe behavior is detected.
-  - 📡 SIM808 GSM Module: Sends automated SMS alerts to emergency contacts in critical situations.
+A yawn plays its sound straight away. Closed eyes and looking away only play their sound after the condition has lasted more than 5 seconds, so a blink or a quick mirror check does not set them off. This version saves a screenshot on every frame where a condition is met.
 
-- **Technologies Used**
-  - `OpenCV`, `MediaPipe`, and `PyTorch` for vision and modeling.
-  - `Flask` (for web interface), `RPi.GPIO` (for hardware control), and `pySerial` (for GSM communication).
+### Second version: `media_only.py`
 
-### 🧠 Model Training & Architecture
+In [Driver-Monitoring-System-](https://github.com/R4ffaell/Driver-Monitoring-System-). I rewrote the checks to use ratios, so they depend less on how far the driver sits from the camera.
 
-- Behavior classification model trained using transfer learning on a custom annotated dataset.
-- Achieves **92% accuracy** in real-time driver fatigue and distraction detection.
-- Model evaluated on metrics like accuracy, F1-score, and latency for edge-readiness.
-- Post-processed with ONNX for efficient deployment on Raspberry Pi.
+- **Eyes closed.** Eye aspect ratio (EAR) from six landmarks per eye: the two vertical eyelid distances divided by twice the eye width. EAR under 0.2 counts as closed.
+- **Yawning.** Mouth height (landmarks 13 and 14) divided by mouth width (78 and 308). A ratio over 0.5 counts as a yawn.
+- **Looking away.** Head yaw estimated with OpenCV `solvePnP`, from six landmarks matched to a generic 3D face model and a camera guessed from the frame size. The yaw is averaged over the last 5 frames. More than 30 degrees either way counts as looking away.
 
-### 🌍 Use Cases
+Each condition has to hold for 1 second before the script saves a screenshot and plays the sound. The timer then resets. The window shows the live EAR, the averaged yaw and whether a yawn is detected. PyTorch is imported here, but only to compute the distances. It does not run a model.
 
-- Driver monitoring systems for logistics/fleet vehicles.
-- Embedded safety solutions for smart vehicles.
-- Real-time road safety demo in academic or research settings.
+## Limitations
 
+- The thresholds are fixed values set by hand in the code. They are not tuned per driver, camera or lighting.
+- I have not measured how often it is right or wrong. There is no labelled test set and no accuracy figure.
+- It runs on a laptop with a webcam. I have not run it in a car or on embedded hardware.
+- Head pose in `media_only.py` uses a generic face model and an uncalibrated camera, so the yaw angle is an estimate.
+- The alert is a sound and a saved image. Nothing is sent to anyone else.
+
+## What I would do next
+
+These are ideas, not finished work.
+
+- Record short clips of yawning, closed eyes and looking away, label them, and measure how often each rule fires correctly at different thresholds.
+- Compare the rules with a small trained classifier on the same clips.
+- Make the thresholds adjustable, or calibrate them for each driver in the first few seconds.
+- Try it on a small board such as a Raspberry Pi and see what frame rate it reaches.

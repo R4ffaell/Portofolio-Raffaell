@@ -11,22 +11,40 @@ export const revalidate = 60;
 // Only published slugs exist; anything else is a 404 (drafts never render).
 export const dynamicParams = false;
 
+type Params = { slug: string };
+
 type Props = {
-  params: { slug: string };
+  // A Promise since Next 15 (async request APIs).
+  params: Promise<Params>;
 };
 
-export function generateStaticParams(): Props["params"][] {
+export function generateStaticParams(): Params[] {
   return getPublishedProjects().map((project) => ({ slug: project.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const project = getProject(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
   if (!project) return {};
-  return { title: project.title, description: project.description };
+  const { title, description } = project;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      url: `/projects/${project.slug}`,
+      images: ["/opengraph-image"],
+    },
+    twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {
-  const project = getProject(params.slug);
+  const { slug } = await params;
+  const project = getProject(slug);
   if (!project) notFound();
 
   const views = await getViewCount(project.slug);
@@ -35,8 +53,8 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <Header project={project} views={views} />
       <ReportView slug={project.slug} />
-      <div className="mx-auto max-w-3xl px-6 py-14 sm:py-20">
-        <article className="prose prose-quoteless max-w-none">
+      <div className="mx-auto max-w-3xl px-6 pb-24 pt-12 sm:pb-32 sm:pt-16">
+        <article className="prose prose-quoteless max-w-[68ch] sm:prose-lg">
           <Mdx code={project.body.code} />
         </article>
       </div>

@@ -14,20 +14,18 @@ module.exports = {
 			colors: {
 				canvas: token("canvas"),
 				alt: token("alt"),
-				card: token("card"),
-				"card-alt": token("card-alt"),
 				fg: token("fg"),
 				muted: token("muted"),
 				line: token("line"),
 				accent: token("accent"),
 				brand: token("brand"),
-				ok: token("ok"),
 			},
 			borderColor: {
 				DEFAULT: "rgb(var(--line) / 0.1)",
 			},
 			fontFamily: {
 				sans: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
+				serif: ["var(--font-serif)", ...defaultTheme.fontFamily.serif],
 			},
 			typography: {
 				DEFAULT: {
@@ -45,7 +43,7 @@ module.exports = {
 			},
 			keyframes: {
 				"fade-up": {
-					from: { opacity: "0", transform: "translateY(24px)" },
+					from: { opacity: "0", transform: "translateY(12px)" },
 					to: { opacity: "1", transform: "none" },
 				},
 			},

@@ -2,8 +2,8 @@
 
 Personal portfolio of Anakta Raffaell Tambunan, live at <https://portofolio-raffaell.vercel.app>.
 
-Built with [Next.js 13](https://nextjs.org/) (App Router), [Tailwind CSS](https://tailwindcss.com/),
-[Contentlayer](https://www.contentlayer.dev/) (MDX project pages) and optional
+Built with [Next.js 16](https://nextjs.org/) (App Router, React 19), [Tailwind CSS](https://tailwindcss.com/),
+[Content Collections](https://www.content-collections.dev/) (MDX project pages) and optional
 [Upstash Redis](https://upstash.com/) page-view counters. Light and dark themes, deployed on Vercel.
 
 ## Run locally

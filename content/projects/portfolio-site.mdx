@@ -1,0 +1,29 @@
+---
+title: My Portfolio Website
+description: My portfolio site, with project write-ups and my CV.
+url: https://portofolio-raffaell.vercel.app/
+date: 2025-04-14
+published: true
+featured: false
+repository: R4ffaell/Portofolio-Raffaell
+---
+
+This is the site you're reading. It holds my projects, from coursework to personal experiments, and my CV.
+
+I didn't start from a blank page. The first version came from Andreas Thomas's (chronark) open-source portfolio template, and I built on it from there.
+
+## What I changed
+
+The template looked good, but it looked like his site. I wanted something that read more like a printed page, so I redesigned it with an editorial look: Newsreader for headings, Inter for body text, and a paper, ink and forest green palette. It has light and dark themes.
+
+Each project page has a view counter. It counts a visitor once per day and rate limits requests, so refreshing the page doesn't inflate the number.
+
+## Stack
+
+- Next.js 16 with the app router and React 19
+- Tailwind CSS
+- Content Collections, which turns the MDX files for each project into pages
+- Upstash Redis for the view counts
+- Hosted on Vercel
+
+The source is on **[GitHub](https://github.com/R4ffaell/Portofolio-Raffaell)**.

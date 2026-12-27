@@ -1,22 +1,34 @@
-import { allProjects, type Project } from "contentlayer/generated";
+import { allProjects, type Project } from "content-collections";
 
-/** Shown as the large hero card on /projects when it exists and is published. */
-export const PINNED_SLUG = "Driver-Monitoring";
+/**
+ * Leads both lists when it exists and is published: the large hero card on
+ * /projects and the first row of "Selected work" on the homepage.
+ */
+export const PINNED_SLUG = "PDF-AI";
 
 const time = (date?: string) => (date ? new Date(date).getTime() : 0);
 
-/** Published projects, newest first. Unpublished drafts never leave this module. */
+/** The portfolio site itself: listed last so the AI work leads. */
+const SITE_SLUG = "portfolio-site";
+const isSite = (p: Project) => Number(p.slug === SITE_SLUG);
+
+/** Published projects, newest first (this site last; ties by slug, so the order is stable). Unpublished drafts never leave this module. */
 export function getPublishedProjects(): Project[] {
   return allProjects
     .filter((p) => p.published)
-    .sort((a, b) => time(b.date) - time(a.date));
+    .sort(
+      (a, b) =>
+        isSite(a) - isSite(b) ||
+        time(b.date) - time(a.date) ||
+        a.slug.localeCompare(b.slug),
+    );
 }
 
 export function getProject(slug: string): Project | undefined {
   return getPublishedProjects().find((p) => p.slug === slug);
 }
 
-/** Featured projects, pinned one first, then newest. */
+/** Featured projects for the homepage: the pinned one first, then newest. */
 export function getFeaturedProjects(limit?: number): Project[] {
   const featured = getPublishedProjects().filter((p) => p.featured);
   featured.sort(
@@ -52,6 +64,15 @@ export function projectInitials(title: string) {
     .join("")
     .toUpperCase();
 }
+
+/**
+ * Thumbnails whose image is much wider than the card (e.g. a banner with a
+ * heading) are letterboxed instead of cropped, so no text is cut off.
+ */
+const CONTAIN_THUMB_SLUGS = new Set(["Healthylicious"]);
+
+export const thumbFit = (project: Project): "cover" | "contain" =>
+  CONTAIN_THUMB_SLUGS.has(project.slug) ? "contain" : "cover";
 
 const hostLabels: [RegExp, string][] = [
   [/(^|\.)roboflow\.com$/, "Roboflow dataset"],

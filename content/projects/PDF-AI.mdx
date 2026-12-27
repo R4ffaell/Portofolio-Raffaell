@@ -1,0 +1,55 @@
+---
+title: PDF Chat Assistant
+description: A Streamlit app that answers questions about uploaded PDFs with retrieval-augmented generation, built on LangChain, FAISS, sentence-transformers embeddings and small open Hugging Face models. It shows the pages each answer came from.
+date: "2025-06-03"
+url: https://github.com/R4ffaell/PDF-AI
+published: true
+featured: true
+repository: R4ffaell/PDF-AI
+image: /images/pdf-ai-architecture.svg
+---
+
+This is a local Streamlit app for asking questions about your own PDFs. You upload one or more files, it splits the text into chunks, embeds them into a FAISS index, and answers each question from the chunks that match best. Under every answer it shows which file and page the context came from. Everything runs on open Hugging Face models, so it needs no API key.
+
+The code is in [PDF-AI](https://github.com/R4ffaell/PDF-AI): `app.py` holds the interface, `utils.py` the pipeline and `config.py` the model lists.
+
+![Diagram of the pipeline in nine numbered steps: PDF upload, PyMuPDF text extraction, cleaning, chunking, sentence-transformers embeddings, an in-memory FAISS index, a retriever that returns the top k chunks, a Hugging Face model inside LangChain's ConversationalRetrievalChain, and the answer shown in Streamlit with its file and page sources. Steps 1 to 6 run when documents are processed; steps 7 to 9 run for each question.](/images/pdf-ai-architecture.svg)
+
+## How it works
+
+### Reading the PDFs
+
+`extract_pdf_content` opens each upload with PyMuPDF and reads it page by page. If a page returns no plain text, it tries again by collecting the text spans from PyMuPDF's block layout. The text is then cleaned with a few regular expressions: whitespace and control characters are collapsed, and a space is put back where words or sentences were glued together. Pages with 50 characters or fewer are dropped. Each page keeps its file name and page number as metadata.
+
+### Chunking
+
+`split_into_langchain_documents` uses LangChain's `RecursiveCharacterTextSplitter`. Its separator list starts with paragraph and line breaks, but the cleaning step has already collapsed all whitespace, newlines included, into single spaces. So in practice it splits on sentence and clause punctuation (`. `, `! `, `? `, `; `, `, `), then on spaces. Chunk size and overlap are sliders in the sidebar: 1,000 and 200 characters by default, adjustable from 500 to 2,000 and from 50 to 500. Chunks of 100 characters or fewer are dropped. Each chunk gets an ID made of the document name, page and chunk number.
+
+### Embeddings and vector store
+
+The sidebar offers three sentence-transformers models through LangChain's `HuggingFaceEmbeddings`:
+
+- `all-mpnet-base-v2`
+- `all-MiniLM-L6-v2`
+- `paraphrase-multilingual-MiniLM-L12-v2`, for documents that are not in English
+
+Embeddings are normalised, and the model runs on a GPU when PyTorch finds one. The chunks go into an in-memory FAISS index built with `FAISS.from_documents`.
+
+### Answering
+
+The language model is a Hugging Face `pipeline` wrapped in LangChain's `HuggingFacePipeline`. The options are `flan-t5-base` and `flan-t5-large` (text-to-text), and `DialoGPT-medium`, `distilgpt2` and `gpt2` (text generation). Generation uses a maximum length of 512 tokens and a temperature of 0.7. If the chosen model fails to load, the app falls back to `distilgpt2`.
+
+Retrieval and chat run through LangChain's `ConversationalRetrievalChain` with the "stuff" chain type: the retrieved chunks are placed directly into the prompt. The retriever returns the top 3 chunks by default, set by a slider from 1 to 10. A `ConversationBufferMemory` keeps the chat history, so a follow-up question can refer to earlier ones. I used the chain's default prompts and did not write my own.
+
+### Interface
+
+Streamlit handles the upload, the model and chunking settings, a "Process Documents" button, the chat form and a button that clears both the chat and the chain's memory. After processing, the app shows how many pages and chunks it created. Below the chat, an expander lists the top 3 sources for the last answer, with the file name, page number and the first 300 characters of each chunk. Models, extracted text and chunks are cached with `st.cache_resource` and `st.cache_data`, so asking a new question does not reload them.
+
+## Running it
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+`requirements.txt` lists LangChain (with the community and Hugging Face packages), `faiss-cpu`, sentence-transformers, Transformers, PyTorch, Streamlit, python-dotenv and PyMuPDF. The models download from Hugging Face the first time they are selected.

@@ -27,9 +27,9 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export function CopyButton({ text, label = "Copy email" }: { text: string; label?: string }) {
+export function CopyButton({ text }: { text: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -45,14 +45,14 @@ export function CopyButton({ text, label = "Copy email" }: { text: string; label
       <button
         type="button"
         onClick={onClick}
-        className="inline-flex items-center gap-2 rounded-full bg-fg/10 px-6 py-3 text-sm font-medium transition-colors hover:bg-fg/15"
+        className="btn btn-secondary"
       >
         {state === "copied" ? (
-          <Check size={16} aria-hidden="true" className="text-ok" />
+          <Check size={16} strokeWidth={1.75} aria-hidden="true" className="text-accent" />
         ) : (
-          <Copy size={16} aria-hidden="true" />
+          <Copy size={16} strokeWidth={1.75} aria-hidden="true" />
         )}
-        {state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : label}
+        {state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : "Copy email"}
       </button>
       <span role="status" className="sr-only">
         {state === "copied" ? "Copied to clipboard" : state === "failed" ? "Could not copy" : ""}

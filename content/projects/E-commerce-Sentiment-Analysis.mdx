@@ -1,100 +1,34 @@
 ---
-title: E-commerce Sentiment Analysis on Twitter
-description: A sentiment analysis project focused on public perception of major e-commerce platforms in Indonesia — Shopee, Tokopedia, Lazada, Bukalapak, and Blibli — using Twitter data. Involves data scraping, preprocessing, and visualization of sentiment trends and user opinions.
+title: E-commerce Public Opinion on Twitter
+description: An exploratory analysis of a Kaggle dataset of Indonesian tweets about e-commerce platforms, looking at hashtags, posting times, viral tweets and engagement.
 date: "2024-06-06"
 url: https://github.com/R4ffaell/Analisis-Opini-Publik-terhadap-E-Commerce-di-Indonesia-Berdasarkan-Data-Twitter
 published: true
 featured: false
-image: https://github.com/user-attachments/assets/42a34bd8-038b-40b9-b5b6-332440b5200c
+image: /images/ecommerce-twitter.png
 repository: R4ffaell/Analisis-Opini-Publik-terhadap-E-Commerce-di-Indonesia-Berdasarkan-Data-Twitter
 ---
 
-[![E-commerce Sentiment Analysis Project](https://github.com/user-attachments/assets/42a34bd8-038b-40b9-b5b6-332440b5200c)](https://github.com/R4ffaell/Analisis-Opini-Publik-terhadap-E-Commerce-di-Indonesia-Berdasarkan-Data-Twitter)
+[![Project cover for the Twitter analysis of Indonesian e-commerce platforms](/images/ecommerce-twitter.png)](https://github.com/R4ffaell/Analisis-Opini-Publik-terhadap-E-Commerce-di-Indonesia-Berdasarkan-Data-Twitter)
 
-# E-commerce Sentiment Analysis on Twitter
+I looked at what people post on Twitter about five Indonesian e-commerce platforms: Shopee, Tokopedia, Lazada, Bukalapak and Blibli. I wanted to see how much each one gets talked about, which hashtags drive the conversation, and which posts actually get engagement.
 
-A data-driven exploration of consumer sentiment toward Indonesia's leading e-commerce platforms — Shopee, Tokopedia, Lazada, Bukalapak, and Blibli. This project combines social media mining and natural language processing to track consumer sentiment and brand reputation in the competitive online marketplace.
+## Why Twitter
 
-## Project Overview
+Customers talk about these platforms on Twitter all the time, which makes it a useful place to read brand reputation in a crowded market. Reading the posts in bulk lets you compare platforms side by side instead of going on gut feeling.
 
-This analysis provides actionable insights into what customers are saying about major e-commerce players, helping to identify:
+## How it works
 
-- **Brand Perception Trends**: Track how sentiment changes over time and during key events
-- **Competitive Landscape**: Compare sentiment across different platforms
-- **Pain Points**: Discover recurring customer complaints and issues
-- **Success Stories**: Identify what customers appreciate most
-- **Regional Differences**: Analyze sentiment variations across Indonesia
+**Data.** I didn't scrape the tweets myself. I used the public [Indonesia Top E-commerce Unicorn Tweets](https://www.kaggle.com/datasets/robertvici/indonesia-top-ecommerce-unicorn-tweets) dataset on Kaggle, which has one file per platform. I loaded the five files into one Pandas table, tagged each tweet with its platform, parsed the timestamps and dropped the columns I didn't need.
 
-## Methodology
+**Analysis.** I counted the most used hashtags and drew them as a word cloud, plotted how many tweets go out at each hour of the day, pulled the most liked and retweeted posts, and compared tweet volume and engagement (likes, retweets and replies) across the platforms.
 
-Our approach combines data engineering with advanced natural language processing:
+**Tools.** Python in Google Colab, with Pandas, Matplotlib, Seaborn and WordCloud.
 
-### Data Collection
+## What came out of it
 
-- Twitter API integration for real-time and historical tweets
-- Targeted keyword filtering for relevant conversations
-- Metadata extraction including timestamps, user demographics, and engagement metrics
+- Shopee is by far the most talked about, with about 266,000 tweets. Lazada has about 131,000, Blibli 61,000, Bukalapak 51,000 and Tokopedia 31,000.
+- Tokopedia has the fewest tweets but the most likes and retweets in total. Its most viral posts were birthday messages to BTS members, so a single fan campaign can outweigh everything else.
+- The three most used hashtags are the platforms' own: #lazadaid, #bliblisekarang and #shopeeid.
 
-### Processing Pipeline
-
-```
-Raw Tweets → Preprocessing → Sentiment Classification → Analysis → Visualization
-```
-
-### Technologies Used
-
-- **Data Collection**: Tweepy, Selenium
-- **Preprocessing**: NLTK, Pandas, Regular Expressions
-- **Sentiment Analysis**: Transformer models (IndoBERT), TextBlob
-- **Visualization**: Matplotlib, Seaborn, Plotly, Tableau
-
-## Key Findings
-
-Our analysis revealed several significant insights:
-
-1. **Platform Comparison**: Shopee maintained the highest positive sentiment ratio (67%), while Lazada showed the most improvement over the study period
-2. **Common Issues**: Delivery delays and customer service were the most frequent negative sentiment drivers
-3. **Seasonal Patterns**: All platforms experienced sentiment fluctuations around major sales events
-4. **Topic Clusters**: Price, delivery speed, and product authenticity emerged as key conversation themes
-
-## Getting Started
-
-To run this analysis on your own:
-
-```bash
-# Clone the repository
-https://github.com/R4ffaell/Analisis-Opini-Publik-terhadap-E-Commerce-di-Indonesia-Berdasarkan-Data-Twitter.git
-
-# Install dependencies
-cd ecommerce-twitter-analysis
-pip install -r requirements.txt
-
-# Configure Twitter API credentials
-cp config.example.py config.py
-# Edit config.py with your credentials
-
-# Run data collection
-python src/collect_tweets.py
-
-# Run analysis
-python src/analyze_sentiment.py
-```
-
-## Interactive Dashboard
-
-Our findings are available through an interactive dashboard that allows you to:
-
-- Filter by platform, date range, and sentiment category
-- Explore trending topics and keywords
-- Examine geographical sentiment distribution
-- Track sentiment changes over custom time periods
-
-## Business Applications
-
-This analysis can help e-commerce stakeholders:
-
-- Benchmark against competitors
-- Identify areas for operational improvement
-- Monitor marketing campaign effectiveness
-- Detect emerging issues before they escalate
-- Track brand health metrics over time
+The notebook is in the [GitHub repository](https://github.com/R4ffaell/Analisis-Opini-Publik-terhadap-E-Commerce-di-Indonesia-Berdasarkan-Data-Twitter).
