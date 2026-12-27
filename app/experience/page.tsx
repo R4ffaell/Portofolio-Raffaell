@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   certifications,
@@ -166,6 +167,15 @@ export default function ExperiencePage() {
             <p className="mt-1 text-[0.9375rem] font-medium">{education.school}</p>
             <p className="mt-4 text-[0.9375rem] text-muted">
               GPA <span className="tabular-nums text-fg">{education.gpa}</span>
+            </p>
+            <p className="mt-2 text-[0.9375rem] leading-6 text-muted">
+              Thesis:{" "}
+              <Link
+                href="/projects/Driver-Monitoring"
+                className="text-fg underline decoration-line/20 underline-offset-4 transition-colors hover:decoration-accent"
+              >
+                {education.thesis}
+              </Link>
             </p>
           </Entry>
         </Section>

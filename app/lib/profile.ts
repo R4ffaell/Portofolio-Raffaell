@@ -1,11 +1,12 @@
 /** CV data. Edit here and the home + experience pages update together. */
 
 export const summary =
-  "Technology professional delivering AI, machine learning, and cloud data engineering solutions for enterprise clients, from requirements gathering and pipeline architecture through delivery and stakeholder communication.";
+  "Computer Engineering graduate and AI & Data Analyst at Deloitte Indonesia. I build GenAI and LLM applications for telecommunications clients and support production data pipelines in a 24/7 environment.";
 
 export const technologies = [
   "Python", "SQL", "Dify", "RAG", "LangChain", "FAISS", "Hugging Face",
-  "AWS", "Apache Airflow", "PostgreSQL",
+  "AWS", "Apache Airflow", "PostgreSQL", "Hadoop", "Hive", "Spark", "Huawei Cloud",
+  "Datadog", "Splunk",
   "TensorFlow", "Scikit-learn", "OpenCV", "MediaPipe", "Flask", "Streamlit",
   "JavaScript", "HTML/CSS", "Pandas", "NumPy", "DBeaver", "Git",
 ];
@@ -33,13 +34,14 @@ export const jobs: Job[] = [
     period: "Sep 2025 – Present",
     current: true,
     summary:
-      "LLM workflows on Dify, AWS + Airflow data pipelines, and client-facing delivery for a leading telecom client.",
+      "GenAI sales assistant for a telco client (est. 5–10% revenue uplift), LLM workflows on Dify, and 24/7 L2 support for ~200 production data assets.",
     points: [
-      "Deliver AI and data analytics engagements for a leading Indonesian telecommunications client, designing and implementing LLM-powered workflows on Dify to automate enterprise knowledge retrieval, support operations, and decision-making.",
-      "Architect cloud-based data and AI pipelines on AWS, orchestrating workflows with Apache Airflow and integrating PostgreSQL data sources (via DBeaver) with Python ETL and analytics layers on EdgeNode compute environments.",
-      "Develop Python-based data processing, model evaluation, and automation scripts, scheduled and monitored through Airflow DAGs, reducing manual analyst effort across recurring client workstreams.",
-      "Lead client-facing requirements-gathering sessions, manage scope and deliverables, and present findings and AI-driven recommendations to technical and non-technical stakeholders.",
-      "Coordinate cross-functional Deloitte T&T delivery teams on timelines, code quality, and enterprise data governance, security, and scalability standards.",
+      "Built a GenAI-powered mobile sales assistant for a telco client's door-to-door sales force, with household and visit-route recommendations, product recommendations, and a Q&A chatbot, contributing to an estimated 5–10% revenue uplift over six months.",
+      "Build LLM-powered workflows on Dify for a telecommunications client to automate enterprise knowledge retrieval and support operations.",
+      "Build data and AI pipelines on AWS scheduled with Apache Airflow, connecting PostgreSQL sources (via DBeaver) to Python ETL, model evaluation, and automation scripts on EdgeNode compute environments.",
+      "Serve as Level 2 Managed Operations (MO L2) engineer in a 24/7 production environment, owning ~200 data assets (pipelines and data flows) and resolving hundreds of mission-critical issues each month.",
+      "Troubleshoot pipeline failures across Hadoop, Hive, Spark, PostgreSQL, and Huawei Cloud (OBS, DataArts Studio, MRS) using SQL tuning and Linux shell scripting, and built internal monitoring scripts and alerts alongside Datadog and Splunk.",
+      "Deliver AI and data work for multiple Indonesian telecommunications clients, running requirements sessions and presenting findings to technical and non-technical stakeholders.",
     ],
   },
   {
@@ -60,28 +62,27 @@ export const jobs: Job[] = [
   {
     org: "Bangkit Academy (Google, GoTo, Tokopedia, Traveloka)",
     shortOrg: "Bangkit Academy",
-    place: "Jakarta",
+    place: "Jakarta, Indonesia",
     role: "Machine Learning Intern",
     shortRole: "Machine Learning Intern",
     period: "Feb 2024 – Jul 2024",
-    summary: "One of three ML engineers on a 7-person capstone building a recipe recommendation app.",
+    summary: "Led a 5-person capstone team building a food recommendation system.",
     points: [
-      "Built the recommendation models for Healthylicious, a 7-person capstone app, as one of three ML members: content-based filtering (TF-IDF, cosine similarity) and a KNN rating model that reached MAE 0.795 / RMSE 1.02, using scikit-learn and Surprise.",
-      "Completed 500+ hours of advanced ML training across TensorFlow, data analytics, and IT automation tracks.",
-      "Worked in Agile sprints with the mobile and cloud members, and presented the final product with the team to a panel of senior industry reviewers.",
+      "Led a 5-person team to build a capstone food recommendation system that reached 89% prediction accuracy, using scikit-learn and content-based filtering, and presented it on schedule to a panel of senior industry reviewers.",
+      "Completed 500+ hours of ML training across TensorFlow, deep learning, and model deployment.",
     ],
   },
   {
-    org: "PT Telkom Indonesia (Persero) Tbk",
-    shortOrg: "Telkom Indonesia",
+    org: "Telkomsel (PT Telekomunikasi Selular)",
+    shortOrg: "Telkomsel",
     place: "Jakarta, Indonesia",
     role: "Cloud Architecture Intern",
     shortRole: "Cloud Architecture Intern",
     period: "Jul 2023 – Aug 2023",
     summary: "Bare Metal vs. VM cloud architecture benchmarking.",
     points: [
-      "Conducted a comparative analysis of Bare Metal vs. Virtual Machine cloud architectures, evaluating performance, cost efficiency, and scalability.",
-      "Authored a benchmarking report distributed to 10+ senior engineers, influencing infrastructure adoption decisions.",
+      "Benchmarked Bare Metal vs. Virtual Machine cloud architectures on performance, cost, and scalability.",
+      "Wrote a report for 10+ senior engineers that informed infrastructure adoption decisions.",
     ],
   },
 ];
@@ -92,6 +93,8 @@ export const education = {
   degree: "Bachelor of Computer Engineering",
   gpa: "3.82 / 4.00",
   period: "Aug 2021 – Aug 2025",
+  thesis:
+    "AI-Based Driver Behaviour Monitoring System Using Computer Vision on Universitas Diponegoro Buses",
 };
 
 export const organization = {
@@ -124,21 +127,21 @@ export const languages = "Indonesian (Native), English (Professional)";
 
 export const skills: Record<string, string[]> = {
   "Programming & Software Engineering": [
-    "Python", "SQL", "JavaScript", "HTML", "CSS", "REST APIs",
+    "Python", "SQL", "JavaScript", "HTML", "CSS", "REST APIs", "Linux", "Shell Scripting",
   ],
   "Machine Learning & Data Science": [
     "Scikit-learn", "TensorFlow", "Pandas", "NumPy", "Matplotlib", "Seaborn", "SVM", "Naive Bayes", "Recommendation Systems", "Model Evaluation",
   ],
   "AI, LLM & NLP": [
-    "Dify", "LLM Workflow Design", "RAG", "LangChain", "FAISS", "Vector Embeddings", "Sentence Transformers", "Hugging Face Transformers", "TF-IDF", "Sastrawi", "Sentiment Analysis", "Text Classification",
+    "Generative AI", "Dify", "LLM Workflow Design", "RAG", "Prompt Engineering", "LangChain", "FAISS", "Vector Embeddings", "Sentence Transformers", "Hugging Face Transformers", "TF-IDF", "Sastrawi", "Sentiment Analysis", "Text Classification",
   ],
   "Computer Vision": [
     "OpenCV", "MediaPipe", "Face & Landmark Detection", "Real-time Video Processing",
   ],
   "Databases & Data Engineering": [
-    "AWS", "Apache Airflow", "PostgreSQL", "DBeaver", "Python ETL", "EdgeNode", "Web Scraping",
+    "AWS", "Apache Airflow", "PostgreSQL", "Hadoop", "Hive", "Spark", "Huawei Cloud (OBS, DataArts Studio, MRS)", "DBeaver", "ETL/ELT Pipelines", "SQL Tuning", "EdgeNode", "Web Scraping",
   ],
   "Tools & Delivery": [
-    "Git", "GitHub", "Jupyter", "Google Colab", "Flask", "Streamlit", "Agile", "Stakeholder Management", "Requirements Gathering",
+    "Datadog", "Splunk", "Cron", "Git", "GitHub", "Jira", "Jupyter", "Google Colab", "Flask", "Streamlit", "Agile", "Stakeholder Management", "Requirements Gathering",
   ],
 };

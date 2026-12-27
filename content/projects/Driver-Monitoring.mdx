@@ -1,6 +1,6 @@
 ---
 title: Driver Behavior Detection System
-description: A driver-monitoring system that flags yawning, closed eyes and looking away. Field-tested on a Raspberry Pi 5 on a Universitas Diponegoro campus bus in Semarang, with an in-cab alert and SMS over GSM.
+description: My undergraduate thesis at Universitas Diponegoro. A driver-monitoring system that flags yawning, closed eyes and looking away, field-tested on a Raspberry Pi 5 on an Undip campus bus in Semarang, with an in-cab alarm, a supervisor dashboard and SMS over GSM.
 date: "2024-06-06"
 url: https://github.com/R4ffaell/Driver-Monitoring-System
 published: true
@@ -15,11 +15,11 @@ repository: R4ffaell/Driver-Monitoring-System
   width="100%"
 />
 
-This system watches a driver through a camera and flags three things: yawning, closed eyes and looking away from the road. I built it in two stages. First came two desktop prototypes that use MediaPipe face landmarks and hand-written rules; their code is public and described below. Then I moved it onto a Raspberry Pi 5 with a camera, added a trained classifier, an in-cab buzzer and LED, and SMS alerts over GSM, and field-tested it on a Universitas Diponegoro campus bus in Semarang.
+This was my undergraduate thesis at Universitas Diponegoro, titled "AI-Based Driver Behaviour Monitoring System Using Computer Vision on Universitas Diponegoro Buses". The system watches a driver through a camera and flags three things: yawning, closed eyes (drowsiness) and looking away from the road (distraction). I built it in two stages. First came two desktop prototypes that use MediaPipe face landmarks and hand-written rules; their code is public and described below. Then I moved it onto a Raspberry Pi 5 with a camera, added a trained classifier, an in-cab buzzer and LED, a web dashboard for supervisors and SMS alerts over GSM, and field-tested it on an Undip campus bus in Semarang.
 
 ## Field test on a campus bus
 
-The deployed version ran on a Raspberry Pi 5 with a camera mounted on the dashboard of an Undip campus bus, as a pilot. It combined the landmark rules with a trained classifier. When it detected drowsiness or distraction, it warned the driver in the cab with a buzzer and LED, and it could send an SMS to a contact through a GSM module.
+The deployed version ran on a Raspberry Pi 5 with a camera mounted on the dashboard of an Undip campus bus, as a pilot. It combined the landmark rules with a trained classifier. When it detected drowsiness or distraction, it warned the driver in the cab with a buzzer and LED. It also sent the alert, with an evidence image from the camera, to a Next.js web dashboard for the bus supervisors, and it could send an SMS to a contact through a GSM module.
 
 The code for this version is not public. The two repositories below hold the earlier desktop prototypes.
 
@@ -52,10 +52,10 @@ Each condition has to hold for 1 second before the script saves a screenshot and
 ## Limitations
 
 - The thresholds are fixed values set by hand in the code. They are not tuned per driver, camera or lighting.
-- I have not measured how often it is right or wrong. There is no labelled test set and no accuracy figure.
+- For the public prototypes I have not published how often they are right or wrong. There is no labelled test set in the repositories and no accuracy figure on this page.
 - The bus test was a pilot. I have no published figures from it, and the deployed code is not public.
 - Head pose in `media_only.py` uses a generic face model and an uncalibrated camera, so the yaw angle is an estimate.
-- In the public prototypes the alert is a sound and a saved image. The buzzer, LED and SMS alerts exist only in the deployed version.
+- In the public prototypes the alert is a sound and a saved image. The buzzer, LED, dashboard and SMS alerts exist only in the deployed version.
 
 ## What I would do next
 
